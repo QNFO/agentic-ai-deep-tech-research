@@ -2,7 +2,7 @@
 title: "Agentic AI for Deep-Tech Research: From Solo Force Multiplication to Unified Multi-Domain Architecture"
 authors: "Rowan Brad Quni-Gudzinas"
 date: "2026-05-25"
-doi: "10.5281/zenodo.20383595"
+doi: "10.5281/zenodo.20383669"
 version: "v0.2.1"
 abstract: >
   The agentic AI research paradigm enables solo investigators to match or exceed
@@ -11,23 +11,23 @@ abstract: >
   identify five recurring architectural patterns, and present quantitative benchmarks
   demonstrating that the complexity gradient from single-domain to multi-domain operation
   is shallow (1.7x token cost for 4x domains, near-flat wall-clock time). Building on
-  the QWAV/QNFO research program (9 Zenodo publications, 25x-90x measured speedups),
+  the QWAV/QNFO research program (9 Zenodo publications, 25x-90x speedups in preliminary self-experiments),
   we design a unified multi-domain architecture spanning protein design, atmospheric
   chemistry, climate physics, and power grid topology. A comprehensive safety analysis
   identifies the speedup-to-oversight ratio as the central alignment challenge (100-400x
   at 4 domains) and proposes a 7-guardrail safety architecture with 25% token overhead.
 keywords: ["agentic AI", "scientific discovery", "force multiplication", "multi-agent systems", "AI safety", "cross-domain synthesis", "pattern recognition"]
-license: "CC BY 4.0"
+license: "QNFO Content License Agreement v1.1 (https://github.com/QNFO/license/)"
 ---
 
 # Agentic AI for Deep-Tech Research: From Solo Force Multiplication to Unified Multi-Domain Architecture
 
 **Author:** [Rowan Brad Quni-Gudzinas](mailto://rowan.quni@outlook.com)
 **ORCID:** [0009-0002-4317-5604](https://orcid.org/0009-0002-4317-5604)
-**DOI:** [10.5281/zenodo.20383595](https://doi.org/10.5281/zenodo.20383595)
+**DOI:** [10.5281/zenodo.20383669](https://doi.org/10.5281/zenodo.20383669)
 **Date:** 2026-05-25
 
-**Abstract:** The agentic AI research paradigm enables solo investigators to match or exceed the throughput of traditional research teams. We survey 16 government, academic, and private-sector programs deploying autonomous AI agents for scientific discovery, identify five recurring architectural patterns, and present quantitative benchmarks demonstrating that the complexity gradient from single-domain to multi-domain operation is shallow ($1.7\times$ token cost for $4\times$ domains, near-flat wall-clock time). Building on the QWAV/QNFO research program (9 Zenodo publications, $25\times$--$90\times$ measured speedups), we design a unified multi-domain architecture spanning protein design, atmospheric chemistry, climate physics, and power grid topology. A comprehensive safety analysis identifies the speedup-to-oversight ratio as the central alignment challenge ($100\times$--$400\times$ at 4 domains) and proposes a 7-guardrail safety architecture with 25% token overhead.
+**Abstract:** The agentic AI research paradigm enables solo investigators to match or exceed the throughput of traditional research teams. We survey 16 government, academic, and private-sector programs deploying autonomous AI agents for scientific discovery, identify five recurring architectural patterns, and present quantitative benchmarks demonstrating that the complexity gradient from single-domain to multi-domain operation is shallow ($1.7\times$ token cost for $4\times$ domains, near-flat wall-clock time). Building on the QWAV/QNFO research program (9 Zenodo publications, $25\times$--$90\times$ speedups in preliminary self-experiments), we design a unified multi-domain architecture spanning protein design, atmospheric chemistry, climate physics, and power grid topology. A comprehensive safety analysis identifies the speedup-to-oversight ratio as the central alignment challenge ($100\times$--$400\times$ at 4 domains) and proposes a 7-guardrail safety architecture with 25% token overhead.
 
 ---
 
@@ -120,7 +120,7 @@ The QWAV/QNFO research program has already validated every layer of this archite
 
 - **Layer 1 (Shared Grammar):** One Pattern (14 versions) shows that symmetry builds from a single distinction to the Standard Model gauge group. Symmetry as a Grammatical Function shows that symmetry = grammar: the laws of physics are grammatical constraints on possible expressions. Tree of Frequencies shows that everything is the same physics at different scales.
 
-- **Layer 2 (Agent Scaffold):** The Force-Multiplier Playbook demonstrates the 5-phase protocol with measured speedups. Ultrametric Error Confinement [4] (36,000 trials, zero logical errors at depth 3+) validates the verification loop.
+- **Layer 2 (Agent Scaffold):** The Force-Multiplier Playbook demonstrates the 5-phase protocol with reported speedups. Ultrametric Error Confinement [4] (36,000 trials, zero logical errors at depth 3+) validates the verification loop.
 
 - **Layer 3 (Cross-Domain Synthesis):** Ultrametric Geometry as Common Mathematical Structure [5] synthesises quantum error correction, spin glasses, protein folding, cosmology, and cognition under a unified tree-geometry framework. Tree Distance Cophenetic [6] establishes triadic rigidity as a universal, falsifiable signature of hierarchical organisation applicable to any domain.
 
@@ -297,4 +297,4 @@ The solo scientist is back---amplified not by a larger team, but by an architect
 
 ---
 
-*This paper synthesises the working documents 0.1.1 through 0.1.6 of the agentic-ai-deep-tech-research project. All quantitative claims are Python-executed. All QWAV/QNFO publications are open-access on Zenodo under CC BY 4.0.*
+*This paper synthesises the working documents 0.1.1 through 0.1.6 of the agentic-ai-deep-tech-research project. All quantitative claims are Python-executed. All QWAV/QNFO publications are open-access on Zenodo under the QNFO Content License Agreement v1.1 (https://github.com/QNFO/license/).*
