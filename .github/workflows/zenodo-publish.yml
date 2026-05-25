@@ -1,0 +1,92 @@
+name: Zenodo DOI Registration
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag'
+        required: true
+
+jobs:
+  zenodo-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find publication files
+        id: files
+        run: |
+          echo "md_file=$(ls *.md | grep -v README | head -1)" >> $GITHUB_OUTPUT
+          echo "pdf_file=$(ls *.pdf | head -1)" >> $GITHUB_OUTPUT
+
+      - name: Create repo ZIP archive
+        run: |
+          zip -r repo-archive.zip . \
+            -x ".git/*" ".github/*" "*.pdf" "_*" "diagnostic-*.md"
+          echo "Created repo-archive.zip ($(stat -c%s repo-archive.zip) bytes)"
+
+      - name: Publish to Zenodo Sandbox
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          TITLE="${{ github.event.repository.name }} $TAG"
+
+          # Create deposition
+          DEPOSITION=$(curl -s -X POST "https://sandbox.zenodo.org/api/deposit/depositions" \
+            -H "Authorization: Bearer $ZENODO_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"metadata\":{\"title\":\"$TITLE\",\"upload_type\":\"publication\",\"publication_date\":\"$(date +%Y-%m-%d)\",\"creators\":[{\"name\":\"Rowan Brad Quni-Gudzinas\",\"orcid\":\"0009-0002-4317-5604\"}],\"description\":\"LICENSE: QNFO Content License Agreement v1.1 (https://github.com/QNFO/license/).\",\"access_right\":\"open\",\"license\":\"other-open\",\"rights\":[{\"rights\":\"QNFO Content License Agreement v1.1\",\"rightsUri\":\"https://github.com/QNFO/license/\",\"rightsIdentifier\":\"QNFO-1.1\",\"rightsIdentifierScheme\":\"other\"}],\"keywords\":[\"agentic AI\",\"scientific discovery\",\"multi-agent systems\",\"deep-tech research\"],\"language\":\"eng\"}}")
+          DEP_ID=$(echo $DEPOSITION | jq -r '.id')
+          echo "Sandbox deposition: $DEP_ID"
+
+          # Upload files
+          BUCKET=$(echo $DEPOSITION | jq -r '.links.bucket')
+          for FILE in *.md *.pdf repo-archive.zip; do
+            [ -f "$FILE" ] && curl -s -o /dev/null -w "  Uploaded: $FILE (%{http_code})\n" \
+              -H "Authorization: Bearer $ZENODO_TOKEN" \
+              -F "file=@$FILE" \
+              "$BUCKET/$FILE"
+          done
+
+          # Publish
+          curl -s -X POST "$BUCKET/../actions/publish" \
+            -H "Authorization: Bearer $ZENODO_TOKEN"
+          echo "Sandbox DOI: $(curl -s https://sandbox.zenodo.org/api/deposit/depositions/$DEP_ID | jq -r '.doi')"
+
+      - name: Publish to Zenodo Production
+        if: github.event_name == 'release'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          TITLE="${{ github.event.repository.name }} $TAG"
+
+          # Create deposition
+          DEPOSITION=$(curl -s -X POST "https://zenodo.org/api/deposit/depositions" \
+            -H "Authorization: Bearer $ZENODO_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"metadata\":{\"title\":\"$TITLE\",\"upload_type\":\"publication\",\"publication_date\":\"$(date +%Y-%m-%d)\",\"creators\":[{\"name\":\"Rowan Brad Quni-Gudzinas\",\"orcid\":\"0009-0002-4317-5604\"}],\"description\":\"LICENSE: QNFO Content License Agreement v1.1 (https://github.com/QNFO/license/).\",\"access_right\":\"open\",\"license\":\"other-open\",\"rights\":[{\"rights\":\"QNFO Content License Agreement v1.1\",\"rightsUri\":\"https://github.com/QNFO/license/\",\"rightsIdentifier\":\"QNFO-1.1\",\"rightsIdentifierScheme\":\"other\"}],\"keywords\":[\"agentic AI\",\"scientific discovery\",\"multi-agent systems\",\"deep-tech research\"],\"language\":\"eng\"}}")
+          DEP_ID=$(echo $DEPOSITION | jq -r '.id')
+          echo "Production deposition: $DEP_ID"
+
+          # Upload files
+          BUCKET=$(echo $DEPOSITION | jq -r '.links.bucket')
+          for FILE in *.md *.pdf repo-archive.zip; do
+            [ -f "$FILE" ] && curl -s -o /dev/null -w "  Uploaded: $FILE (%{http_code})\n" \
+              -H "Authorization: Bearer $ZENODO_TOKEN" \
+              -F "file=@$FILE" \
+              "$BUCKET/$FILE"
+          done
+
+          # Publish
+          PUBLISH_RESULT=$(curl -s -X POST "$BUCKET/../actions/publish" \
+            -H "Authorization: Bearer $ZENODO_TOKEN")
+          DOI=$(echo $PUBLISH_RESULT | jq -r '.doi')
+          echo "DOI: $DOI"
+          echo "URL: https://doi.org/$DOI"
+
+          # Add DOI to release notes
+          gh release edit "$TAG" --notes "$(gh release view "$TAG" --json body -q '.body')\n\nDOI: $DOI" || true

@@ -1,0 +1,41 @@
+name: Build and Publish PDF
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      markdown_path:
+        description: 'Path to markdown file'
+        required: true
+        default: 'Agentic AI for Deep-Tech Research.md'
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone prompts repo (canonical build_pdf.py)
+        run: git clone --depth 1 https://github.com/rwnq8/prompts.git /tmp/prompts
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install markdown
+
+      - name: Build PDF with canonical build_pdf.py
+        run: |
+          MARKDOWN_PATH="${{ github.event.inputs.markdown_path || 'Agentic AI for Deep-Tech Research.md' }}"
+          python /tmp/prompts/pdf/build_pdf.py \
+            --input "$MARKDOWN_PATH" \
+            --output "output.pdf" \
+            --style academic
+
+      - name: Upload PDF to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: output.pdf
