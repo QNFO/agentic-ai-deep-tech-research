@@ -38,7 +38,7 @@ Agentic AI represents a paradigm shift in deep-tech research: enabling solo inve
 
 ## Publication Status
 
-- **DOI:** [10.5281/zenodo.20384610](https://doi.org/10.5281/zenodo.20384610) — v3 (complete: MD + PDF + repo ZIP, 2026-05-25)
+- **DOI:** [10.5281/zenodo.20385089](https://doi.org/10.5281/zenodo.20385089) — v4 (corrected PDF + MD + ZIP, 2026-05-25)
 - **Reader testing:** Complete (REVIEWER subagent, v0.2.1)
 - **Publication language gate:** Passed (0 internal terms, 0 straight quotes, 0 bare Unicode math)
 - **Zenodo record:** https://zenodo.org/records/20383595
