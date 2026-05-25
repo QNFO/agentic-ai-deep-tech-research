@@ -38,10 +38,10 @@ Agentic AI represents a paradigm shift in deep-tech research: enabling solo inve
 
 ## Publication Status
 
-- **DOI:** PENDING — user must supply real Zenodo DOI
+- **DOI:** [10.5281/zenodo.20383595](https://doi.org/10.5281/zenodo.20383595) — registered 2026-05-25
 - **Reader testing:** Complete (REVIEWER subagent, v0.2.1)
 - **Publication language gate:** Passed (0 internal terms, 0 straight quotes, 0 bare Unicode math)
-- **Next:** User supplies DOI → publish to GitHub Releases → Zenodo registration
+- **Zenodo record:** https://zenodo.org/records/20383595
 
 ## Constraints
 

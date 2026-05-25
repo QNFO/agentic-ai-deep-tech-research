@@ -2,7 +2,7 @@
 title: "Agentic AI for Deep-Tech Research: From Solo Force Multiplication to Unified Multi-Domain Architecture"
 authors: "Rowan Brad Quni-Gudzinas"
 date: "2026-05-25"
-doi: "[DOI-PENDING: user must supply real DOI]"
+doi: "10.5281/zenodo.20383595"
 version: "v0.2.1"
 abstract: >
   The agentic AI research paradigm enables solo investigators to match or exceed
@@ -24,7 +24,7 @@ license: "CC BY 4.0"
 
 **Author:** [Rowan Brad Quni-Gudzinas](mailto://rowan.quni@outlook.com)
 **ORCID:** [0009-0002-4317-5604](https://orcid.org/0009-0002-4317-5604)
-**DOI:** [10.5281/zenodo.PENDING](https://doi.org/10.5281/zenodo.PENDING)
+**DOI:** [10.5281/zenodo.20383595](https://doi.org/10.5281/zenodo.20383595)
 **Date:** 2026-05-25
 
 **Abstract:** The agentic AI research paradigm enables solo investigators to match or exceed the throughput of traditional research teams. We survey 16 government, academic, and private-sector programs deploying autonomous AI agents for scientific discovery, identify five recurring architectural patterns, and present quantitative benchmarks demonstrating that the complexity gradient from single-domain to multi-domain operation is shallow ($1.7\times$ token cost for $4\times$ domains, near-flat wall-clock time). Building on the QWAV/QNFO research program (9 Zenodo publications, $25\times$--$90\times$ measured speedups), we design a unified multi-domain architecture spanning protein design, atmospheric chemistry, climate physics, and power grid topology. A comprehensive safety analysis identifies the speedup-to-oversight ratio as the central alignment challenge ($100\times$--$400\times$ at 4 domains) and proposes a 7-guardrail safety architecture with 25% token overhead.
