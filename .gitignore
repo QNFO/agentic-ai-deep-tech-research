@@ -1,0 +1,9 @@
+
+
+# Generated artifacts (not version-controlled)
+*.pdf
+*.html
+*.zip
+_*.py
+_*.txt
+_*.md
