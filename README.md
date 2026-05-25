@@ -10,14 +10,14 @@ Agentic AI represents a paradigm shift in deep-tech research: enabling solo inve
 
 ## Scope
 
-- **In:** Agentic AI architectures for scientific discovery, multi-agent research systems, government/academic/private-sector initiatives, QWAV.ORG as a benchmark case study, foundational physics applications, quantum information science, geometric unification, materials science, alternative computing architectures, formal proof engineering, AI alignment
+- **In:** Agentic AI architectures for scientific discovery, multi-agent research systems, government/academic/private-sector initiatives, QWAV as a benchmark case study, foundational physics applications, quantum information science, geometric unification, materials science, alternative computing architectures, formal proof engineering, AI alignment
 - **Out:** General AI product development, commercial LLM fine-tuning, standard software engineering practices, non-research AI applications
 
 ## Key Questions
 
 1. What architectural patterns distinguish effective agentic AI research systems?
 2. Which deep-tech domains are most amenable to solo AI-augmented research?
-3. How does the QWAV.ORG model compare to institutional programs (DARPA, Los Alamos, Stanford, Google)?
+3. How does the QWAV model compare to institutional programs (DARPA, Los Alamos, Stanford, Google)?
 4. What are the fundamental limitations and failure modes of agentic AI in scientific discovery?
 5. How can agentic AI methodologies transfer from pure science to societal grand challenges (climate, health, etc.)?
 
