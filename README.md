@@ -2,7 +2,7 @@
 
 **Project type:** Research synthesis / landscape analysis
 **Created:** 2026-05-25
-**Status:** Active — Phase 0 (Initiation)
+**Status:** Active — Phase 4 (Publication) | Final document: `Agentic AI for Deep-Tech Research.md` (v0.2.1, reader-tested)
 
 ## Thesis
 
@@ -27,7 +27,21 @@ Agentic AI represents a paradigm shift in deep-tech research: enabling solo inve
 |:-----|:------------|
 | `0.1.1.md` | Solo deep-tech research model — five domains benefiting from agentic AI |
 | `0.1.2.md` | Landscape survey — global agentic AI research initiatives |
+| `0.1.3.md` | Multi-domain agent architecture — initial scaffolding |
+| `0.1.4.md` | Architectural deep-dive — unified multi-domain agent design |
+| `0.1.5.md` | Quantitative benchmarking — token costs, latency, context scaling |
+| `0.1.6.md` | Alignment & safety analysis — dual-use surface area, 7 guardrails |
+| `0.2.0.md` | Publication-ready synthesis paper (pre-reader-testing) |
+| `0.2.1.md` | Reader-tested revision — final internal version |
+| `Agentic AI for Deep-Tech Research.md` | **Publication-ready** descriptive copy (DOI pending) |
 | `From Code to Climate...` | External source on adapting agentic AI to societal challenges |
+
+## Publication Status
+
+- **DOI:** PENDING — user must supply real Zenodo DOI
+- **Reader testing:** Complete (REVIEWER subagent, v0.2.1)
+- **Publication language gate:** Passed (0 internal terms, 0 straight quotes, 0 bare Unicode math)
+- **Next:** User supplies DOI → publish to GitHub Releases → Zenodo registration
 
 ## Constraints
 
