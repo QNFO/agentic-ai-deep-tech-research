@@ -4,6 +4,15 @@
 **Created:** 2026-05-25
 **Status:** Active — Phase 4 (Publication) | Final document: `Agentic AI for Deep-Tech Research.md` (v0.2.1, reader-tested)
 
+## Strategy Document
+
+> **Strategy Document:** The current QWAV platform strategy is defined by the
+> [QWAV Commercial Platform: Strategic Architecture Whitepaper](https://doi.org/10.5281/zenodo.21641107)
+> (DOI: [10.5281/zenodo.21641107](https://doi.org/10.5281/zenodo.21641107),
+> latest version: [10.5281/zenodo.21641516](https://doi.org/10.5281/zenodo.21641516)).
+> Earlier strategy documents including the QWAV Venture Prospectus
+> ([10.5281/zenodo.17761691](https://doi.org/10.5281/zenodo.17761691)) are superseded.
+
 ## Thesis
 
 Agentic AI represents a paradigm shift in deep-tech research: enabling solo investigators to synthesize cross-disciplinary knowledge, prototype complex theoretical models, and bypass traditional institutional bottlenecks. This project surveys the emerging ecosystem of agentic AI research platforms, analyzes their architectural patterns, and identifies domains where autonomous AI-driven research can deliver disproportionate impact.
